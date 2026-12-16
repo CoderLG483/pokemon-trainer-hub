@@ -6,15 +6,82 @@
         <title>My Pok&eacute;mon Hub</title>
         <link rel="icon" type="image/png" href="icons/pokeball.png">
         <link rel="stylesheet" href="pokestyles.css">
+        <script src="scripts/shared.js" defer></script>
     </head>
     <body>
-        <header>
-            <h1>My Pok&eacute;mon Hub</h1>
-            <nav>
+        <div id="site-header"></div>
+        <main>
+            <section class="main-content">
+                <h2>Welcome to My Pok&eacute;mon Hub!</h2>
+                <p>This is a personal website dedicated to all things Pok&eacute;mon. Here you can track your Pok&eacute;mon in the Pok&eacute;mon HOME app for Mystery Gift completion, view your Pok&eacute;dex, and play a fun game of "Who's That Pok&eacute;mon?".</p>
+                <p>Feel free to explore the different sections of the site using the navigation menu above!</p>
+            </section>
+
+            <aside class="left-col">
+                <h3>A Little About Me</h3>
+                <p>The name's Lincoln, but you can call me LG. I'm a passionate Pok&eacute;mon trainer looking to bridge my love of the franchise with my passion for web development.</p>
+                <p>Ever since I was a kid, I've been in love with the franchise, especially since the first game I've ever played was Silver.</p>
+                <p>I own multiple Pok&eacute;mon games and am always excited to discover new ones!</p>
+                <figure>
+                    <img src="images/collection.jpg" alt="Pok&eacute;mon Collection">
+                    <figcaption class="my-collection">I clearly have a problem lol - and it's only slated to increase!</figcaption>
+                </figure>
+            </aside>
+
+            <aside class="right-col">
+                <h3>What is Pok&eacute;mon?</h3>
+                <p>Pok&eacute;mon is a franchise that has been around for over 25 years, and it has captured the hearts of millions of fans worldwide. It started as a video game series in 1996, and has since expanded into trading card games, animated TV shows, movies, and more.</p>
+                <p>Created by Satoshi Tajiri in 1996, the Pok&eacute;mon franchise has become a global phenomenon, inspiring countless fans and generating billions in revenue. The concept of collecting and training these creatures has resonated with people of all ages, making it one of the most successful media franchises in history.</p>
+                <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon" target="_blank" rel="noopener noreferrer">Read More on Bulbapedia</a>
+            </aside>
+
+            <section class="home-tracker">
+                <h2>Pok&eacute;mon HOME Tracker</h2>
+                <p>As you guys may know, there are several Mystery Gifts you can obtain in the Pok&eacute;mon HOME app. My tracker can help you keep tabs on your progress!</p>
+                <p>But just to remind you, the current gifts available are:</p>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="pokedex.html">Pok&eacute;dex</a></li>
-                    <li><a href="trainers.html">Trainers</a></li>
-                    <li><a href="battles.html">Battles</a></li>
+                    <li>Shiny Meltan for completing the Kanto Pokédex (except Mew, Meltan & Melmetal) in <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Let%27s_Go,_Pikachu!_and_Let%27s_Go,_Eevee!" target="_blank" rel="noopener noreferrer">Pok&eacute;mon Let's Go, Pikachu! and Let's Go, Eevee!</a></li>
+                    <li>Shiny Keldeo for completing the Galar, Isle of Armor & Crown Tundra Pokédex in <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Sword_and_Shield" target="_blank" rel="noopener noreferrer">Pok&eacute;mon Sword and Shield</a></li>
+                    <li>Shiny Manaphy for completing the Sinnoh Pokédex (except Manaphy) in <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Brilliant_Diamond_and_Shining_Pearl" target="_blank" rel="noopener noreferrer">Pok&eacute;mon Brilliant Diamond and Shining Pearl</a></li>
+                    <li>Shiny Enamorus for completing the Hisui Pokédex in <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Legends:_Arceus" target="_blank" rel="noopener noreferrer">Pok&eacute;mon Legends: Arceus</a></li>
+                    <li>Shiny Meloetta for completing the Paldea, Kitakami & Blueberry Pokédex (except Walking Wake, Iron Leaves & Pecharunt) in <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scarlet_and_Violet" target="_blank" rel="noopener noreferrer">Pok&eacute;mon Scarlet and Violet</a></li>
+                    <li>Shiny Volcanion for completing the Lumiose, Hyperspace & Mega Evolution Pokédex (except Diancie, Mewtwo, Zeraora & any event-only Megas) in <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Legends:_Z-A" target="_blank" rel="noopener noreferrer">Pok&eacute;mon Legends: Z-A</a></li>
+                    <li>Celebi for completing the Kanto Pokédex (except Mew) in the Nintendo Switch port* of <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen_Versions" target="_blank" rel="noopener noreferrer">Pok&eacute;mon FireRed and LeafGreen</a></li>
                 </ul>
-        </header>
+                <p>*You don't need to deposit Pok&eacute;mon from these games to HOME for it to count; simply sync your game with HOME and the Pokédex will be updated automatically.</p>
+                <a href="home-tracker.html">Go to Tracker</a>
+            </section>
+
+            <section class="my-pokedex">
+                <h2>My Pok&eacute;dex</h2>
+                <img src="images/pokedex.png" alt="Pok&eacute;dex">
+                <p>The Pok&eacute;dex is an indispensable tool for any Pokémon trainer, keeping track of all the creatures you've encountered and caught.</p>
+                <p>This Pok&eacute;dex will showcase all Pokémon that exist, sectioned by region. Each entry will also showcase typing, evolution details, and other relevant information.</p>
+                <a href="pokedex.html">Go to Pok&eacute;dex</a>
+            </section>
+
+            <section class="whos-that-pokemon">
+                <h2>Who's That Pok&eacute;mon?</h2>
+                <p>Remember that segment in the anime? This is a fun game where you can test your knowledge of Pokémon by guessing the Pokémon based on its silhouette.</p>
+                <p>Each correct answer will earn you points, and you can compete with friends to see who knows their Pokémon the best!</p>
+                <a href="whos-that-pokemon.html">Play Now</a>
+            </section>
+
+            <section class="tcg-deck-builder">
+                <h2>TCG Deck Builder</h2>
+                <p>The Pokémon Trading Card Game (TCG) is a collectible card game that allows players to build decks and battle against each other using Pokémon cards.</p>
+                <p>This deck builder will allow you to create your own decks, test them out, and share them with friends!</p>
+                <p>PS: Do you play the Pokémon Trading Card Game Live? Add me at Sashiki025!</p>
+                <a href="deck-builder.html">Build Your Deck</a>
+            </section>
+
+            <section class="feedback">
+                <h2>Feedback</h2>
+                <p>Your feedback is invaluable to me! If you have any suggestions, comments, or questions about the website, please don't hesitate to reach out.</p>
+                <p>You can contact me via email at <a href="mailto:info@pelicanscript.com" target="_blank" rel="noopener noreferrer">info@pelicanscript.com</a>.</p>
+            </section>
+        </main>
+        <div id="site-footer"></div>
+    </body>
+</html>
+
