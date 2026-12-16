@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pok&eacute;mon HOME Tracker</title>
+        <link rel="icon" type="image/png" href="icons/pokeball.png">
+        <link rel="stylesheet" href="css/pokestyles.css">
+        <script src="scripts/shared.js" defer></script>
+        <script src="scripts/lgpe.js" defer></script>
+        <script src="scripts/dex-switcher.js" defer></script>
+    </head>
+    <body>
+        <div id="site-header"></div>
+        <main>
+            <section>
+                <h2>Pok&eacute;mon HOME Tracker</h2>
+                <p>This page serves to help keep track of your progress towards scoring Mythical rewards by completing certain Pok&eacute;dexes.</p>
+            </section>
+            <label for="game-select">Select Your Game:</label>
+            <select id="game-select">
+                <option value="lgpe">Let's Go Pikachu! / Let's Go Eevee!</option>
+                <option value="swsh">Sword / Shield</option>
+                <option value="frlg">FireRed / LeafGreen</option>
+                <option value="pla">Legends: Arceus</option>
+                <option value="za">Legends Z-A</option>
+                <option value="bdsp">Brilliant Diamond / Shining Pearl</option>
+                <option value="sv">Scarlet / Violet</option>
+            </select>
+            <div id="lgpe" class="dex-panel">
+            <section class="lets-go">
+                <h2><a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Let%27s_Go,_Pikachu!_and_Let%27s_Go,_Eevee!" target="_blank" rel="noopener noreferrer">Pok&eacute;mon Let's Go, Pikachu!/Let's Go, Eevee!</a></h2>
+                <p>Complete this Pok&eacute;dex to claim a shiny Meltan!</p>
+                <p>Remember that the Pok&eacute;mon on this list <strong>MUST</strong> have the LGP/LGE origin mark for it to count! It looks like this on the Summary screen:</p>
+                <img src="icons/lgpe.png" alt="Let's Go Pikachu/Eevee origin mark">
+                <h3>Overall Progress: <span id="progress-text">0 / 150</span></h3>
+                <progress id="lets-go-progress" value="0" max="150">0%</progress>
+            </section>
+
+            <section class="lgpe-pokedex">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Regional Dex #</th>
+                            <th scope="col">National Dex #</th>
+                            <th scope="col">Pok&eacute;mon</th>
+                            <th scope="col">Deposited in HOME?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>#001</td>
+                            <td>Bulbasaur</td>
+                            <td><input type="checkbox" class="track-item" value="001" aria-label="Bulbasaur deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td>#002</td>
+                            <td>Ivysaur</td>
+                            <td><input type="checkbox" class="track-item" value="002" aria-label="Ivysaur deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#003</td>
+                            <td>#003</td>
+                            <td>Venusaur</td>
+                            <td><input type="checkbox" class="track-item" value="003" aria-label="Venusaur deposited in HOME"></td>
+                        </tr>                        
+                        <tr>
+                            <td>#004</td>
+                            <td>#004</td>
+                            <td>Charmander</td>
+                            <td><input type="checkbox" class="track-item" value="004" aria-label="Charmander deposited in HOME"></td>
+                        </tr>                        
+                        <tr>
+                            <td>#005</td>
+                            <td>#005</td>
+                            <td>Charmeleon</td>
+                            <td><input type="checkbox" class="track-item" value="005" aria-label="Charmeleon deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#006</td>
+                            <td>#006</td>
+                            <td>Charizard</td>
+                            <td><input type="checkbox" class="track-item" value="006" aria-label="Charizard deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#007</td>
+                            <td>#007</td>
+                            <td>Squirtle</td>
+                            <td><input type="checkbox" class="track-item" value="007" aria-label="Squirtle deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#008</td>
+                            <td>#008</td>
+                            <td>Wartortle</td>
+                            <td><input type="checkbox" class="track-item" value="008" aria-label="Wartortle deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#009</td>
+                            <td>#009</td>
+                            <td>Blastoise</td>
+                            <td><input type="checkbox" class="track-item" value="009" aria-label="Blastoise deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#010</td>
+                            <td>#010</td>
+                            <td>Caterpie</td>
+                            <td><input type="checkbox" class="track-item" value="010" aria-label="Caterpie deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#011</td>
+                            <td>#011</td>
+                            <td>Metapod</td>
+                            <td><input type="checkbox" class="track-item" value="011" aria-label="Metapod deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#012</td>
+                            <td>#012</td>
+                            <td>Butterfree</td>
+                            <td><input type="checkbox" class="track-item" value="012" aria-label="Butterfree deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#013</td>
+                            <td>#013</td>
+                            <td>Weedle</td>
+                            <td><input type="checkbox" class="track-item" value="013" aria-label="Weedle deposited in HOME"></td>
+                        </tr>                        
+                        <tr>
+                            <td>#014</td>
+                            <td>#014</td>
+                            <td>Kakuna</td>
+                            <td><input type="checkbox" class="track-item" value="014" aria-label="Kakuna deposited in HOME"></td>
+                        </tr>                        
+                        <tr>
+                            <td>#015</td>
+                            <td>#015</td>
+                            <td>Beedrill</td>
+                            <td><input type="checkbox" class="track-item" value="015" aria-label="Beedrill deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#016</td>
+                            <td>#016</td>
+                            <td>Pidgey</td>
+                            <td><input type="checkbox" class="track-item" value="016" aria-label="Pidgey deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#017</td>
+                            <td>#017</td>
+                            <td>Pidgeotto</td>
+                            <td><input type="checkbox" class="track-item" value="017" aria-label="Pidgeotto deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#018</td>
+                            <td>#018</td>
+                            <td>Pidgeot</td>
+                            <td><input type="checkbox" class="track-item" value="018" aria-label="Pidgeot deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#019</td>
+                            <td>#019</td>
+                            <td>Rattata</td>
+                            <td><input type="checkbox" class="track-item" value="019" aria-label="Rattata deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#020</td>
+                            <td>#020</td>
+                            <td>Raticate</td>
+                            <td><input type="checkbox" class="track-item" value="020" aria-label="Raticate deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#021</td>
+                            <td>#021</td>
+                            <td>Spearow</td>
+                            <td><input type="checkbox" class="track-item" value="021" aria-label="Spearow deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#022</td>
+                            <td>#022</td>
+                            <td>Fearow</td>
+                            <td><input type="checkbox" class="track-item" value="022" aria-label="Fearow deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#023</td>
+                            <td>#023</td>
+                            <td>Ekans</td>
+                            <td><input type="checkbox" class="track-item" value="023" aria-label="Ekans deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#024</td>
+                            <td>#024</td>
+                            <td>Arbok</td>
+                            <td><input type="checkbox" class="track-item" value="024" aria-label="Arbok deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#025</td>
+                            <td>#025</td>
+                            <td>Pikachu</td>
+                            <td><input type="checkbox" class="track-item" value="025" aria-label="Pikachu deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#026</td>
+                            <td>#026</td>
+                            <td>Raichu</td>
+                            <td><input type="checkbox" class="track-item" value="026" aria-label="Raichu deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#027</td>
+                            <td>#027</td>
+                            <td>Sandshrew</td>
+                            <td><input type="checkbox" class="track-item" value="027" aria-label="Sandshrew deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#028</td>
+                            <td>#028</td>
+                            <td>Sandslash</td>
+                            <td><input type="checkbox" class="track-item" value="028" aria-label="Sandslash deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#029</td>
+                            <td>#029</td>
+                            <td>Nidoran&female;</td>
+                            <td><input type="checkbox" class="track-item" value="029" aria-label="Nidoran&female; deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#030</td>
+                            <td>#030</td>
+                            <td>Nidorina</td>
+                            <td><input type="checkbox" class="track-item" value="030" aria-label="Nidorina deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#031</td>
+                            <td>#031</td>
+                            <td>Nidoqueen</td>
+                            <td><input type="checkbox" class="track-item" value="031" aria-label="Nidoqueen deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#032</td>
+                            <td>#032</td>
+                            <td>Nidoran&male;</td>
+                            <td><input type="checkbox" class="track-item" value="032" aria-label="Nidoran&male; deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#033</td>
+                            <td>#033</td>
+                            <td>Nidorino</td>
+                            <td><input type="checkbox" class="track-item" value="033" aria-label="Nidorino deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#034</td>
+                            <td>#034</td>
+                            <td>Nidoking</td>
+                            <td><input type="checkbox" class="track-item" value="034" aria-label="Nidoking deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#035</td>
+                            <td>#035</td>
+                            <td>Clefairy</td>
+                            <td><input type="checkbox" class="track-item" value="035" aria-label="Clefairy deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#036</td>
+                            <td>#036</td>
+                            <td>Clefable</td>
+                            <td><input type="checkbox" class="track-item" value="036" aria-label="Clefable deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#037</td>
+                            <td>#037</td>
+                            <td>Vulpix</td>
+                            <td><input type="checkbox" class="track-item" value="037" aria-label="Vulpix deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#038</td>
+                            <td>#038</td>
+                            <td>Ninetales</td>
+                            <td><input type="checkbox" class="track-item" value="038" aria-label="Ninetales deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#039</td>
+                            <td>#039</td>
+                            <td>Jigglypuff</td>
+                            <td><input type="checkbox" class="track-item" value="039" aria-label="Jigglypuff deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#040</td>
+                            <td>#040</td>
+                            <td>Wigglytuff</td>
+                            <td><input type="checkbox" class="track-item" value="040" aria-label="Wigglytuff deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#041</td>
+                            <td>#041</td>
+                            <td>Zubat</td>
+                            <td><input type="checkbox" class="track-item" value="041" aria-label="Zubat deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#042</td>
+                            <td>#042</td>
+                            <td>Golbat</td>
+                            <td><input type="checkbox" class="track-item" value="042" aria-label="Golbat deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#043</td>
+                            <td>#043</td>
+                            <td>Oddish</td>
+                            <td><input type="checkbox" class="track-item" value="043" aria-label="Oddish deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#044</td>
+                            <td>#044</td>
+                            <td>Gloom</td>
+                            <td><input type="checkbox" class="track-item" value="044" aria-label="Gloom deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#045</td>
+                            <td>#045</td>
+                            <td>Vileplume</td>
+                            <td><input type="checkbox" class="track-item" value="045" aria-label="Vileplume deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#046</td>
+                            <td>#046</td>
+                            <td>Paras</td>
+                            <td><input type="checkbox" class="track-item" value="046" aria-label="Paras deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#047</td>
+                            <td>#047</td>
+                            <td>Parasect</td>
+                            <td><input type="checkbox" class="track-item" value="047" aria-label="Parasect deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#048</td>
+                            <td>#048</td>
+                            <td>Venonat</td>
+                            <td><input type="checkbox" class="track-item" value="048" aria-label="Venonat deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#049</td>
+                            <td>#049</td>
+                            <td>Venomoth</td>
+                            <td><input type="checkbox" class="track-item" value="049" aria-label="Venomoth deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#050</td>
+                            <td>#050</td>
+                            <td>Diglett</td>
+                            <td><input type="checkbox" class="track-item" value="050" aria-label="Diglett deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#051</td>
+                            <td>#051</td>
+                            <td>Dugtrio</td>
+                            <td><input type="checkbox" class="track-item" value="051" aria-label="Dugtrio deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#052</td>
+                            <td>#052</td>
+                            <td>Meowth</td>
+                            <td><input type="checkbox" class="track-item" value="052" aria-label="Meowth deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#053</td>
+                            <td>#053</td>
+                            <td>Persian</td>
+                            <td><input type="checkbox" class="track-item" value="053" aria-label="Persian deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#054</td>
+                            <td>#054</td>
+                            <td>Psyduck</td>
+                            <td><input type="checkbox" class="track-item" value="054" aria-label="Psyduck deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#055</td>
+                            <td>#055</td>
+                            <td>Golduck</td>
+                            <td><input type="checkbox" class="track-item" value="055" aria-label="Golduck deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#056</td>
+                            <td>#056</td>
+                            <td>Mankey</td>
+                            <td><input type="checkbox" class="track-item" value="056" aria-label="Mankey deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#057</td>
+                            <td>#057</td>
+                            <td>Primeape</td>
+                            <td><input type="checkbox" class="track-item" value="057" aria-label="Primeape deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#058</td>
+                            <td>#058</td>
+                            <td>Growlithe</td>
+                            <td><input type="checkbox" class="track-item" value="058" aria-label="Growlithe deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#059</td>
+                            <td>#059</td>
+                            <td>Arcanine</td>
+                            <td><input type="checkbox" class="track-item" value="059" aria-label="Arcanine deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#060</td>
+                            <td>#060</td>
+                            <td>Poliwag</td>
+                            <td><input type="checkbox" class="track-item" value="060" aria-label="Poliwag deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#061</td>
+                            <td>#061</td>
+                            <td>Poliwhirl</td>
+                            <td><input type="checkbox" class="track-item" value="061" aria-label="Poliwhirl deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#062</td>
+                            <td>#062</td>
+                            <td>Poliwrath</td>
+                            <td><input type="checkbox" class="track-item" value="062" aria-label="Poliwrath deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#063</td>
+                            <td>#063</td>
+                            <td>Abra</td>
+                            <td><input type="checkbox" class="track-item" value="063" aria-label="Abra deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#064</td>
+                            <td>#064</td>
+                            <td>Kadabra</td>
+                            <td><input type="checkbox" class="track-item" value="064" aria-label="Kadabra deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#065</td>
+                            <td>#065</td>
+                            <td>Alakazam</td>
+                            <td><input type="checkbox" class="track-item" value="065" aria-label="Alakazam deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#066</td>
+                            <td>#066</td>
+                            <td>Machop</td>
+                            <td><input type="checkbox" class="track-item" value="066" aria-label="Machop deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#067</td>
+                            <td>#067</td>
+                            <td>Machoke</td>
+                            <td><input type="checkbox" class="track-item" value="067" aria-label="Machoke deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#068</td>
+                            <td>#068</td>
+                            <td>Machamp</td>
+                            <td><input type="checkbox" class="track-item" value="068" aria-label="Machamp deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#069</td>
+                            <td>#069</td>
+                            <td>Bellsprout</td>
+                            <td><input type="checkbox" class="track-item" value="069" aria-label="Bellsprout deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#070</td>
+                            <td>#070</td>
+                            <td>Weepinbell</td>
+                            <td><input type="checkbox" class="track-item" value="070" aria-label="Weepinbell deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#071</td>
+                            <td>#071</td>
+                            <td>Victreebel</td>
+                            <td><input type="checkbox" class="track-item" value="071" aria-label="Victreebel deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#072</td>
+                            <td>#072</td>
+                            <td>Tentacool</td>
+                            <td><input type="checkbox" class="track-item" value="072" aria-label="Tentacool deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#073</td>
+                            <td>#073</td>
+                            <td>Tentacruel</td>
+                            <td><input type="checkbox" class="track-item" value="073" aria-label="Tentacruel deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#074</td>
+                            <td>#074</td>
+                            <td>Geodude</td>
+                            <td><input type="checkbox" class="track-item" value="074" aria-label="Geodude deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#075</td>
+                            <td>#075</td>
+                            <td>Graveler</td>
+                            <td><input type="checkbox" class="track-item" value="075" aria-label="Graveler deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#076</td>
+                            <td>#076</td>
+                            <td>Golem</td>
+                            <td><input type="checkbox" class="track-item" value="076" aria-label="Golem deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#077</td>
+                            <td>#077</td>
+                            <td>Ponyta</td>
+                            <td><input type="checkbox" class="track-item" value="077" aria-label="Ponyta deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#078</td>
+                            <td>#078</td>
+                            <td>Rapidash</td>
+                            <td><input type="checkbox" class="track-item" value="078" aria-label="Rapidash deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#079</td>
+                            <td>#079</td>
+                            <td>Slowpoke</td>
+                            <td><input type="checkbox" class="track-item" value="079" aria-label="Slowpoke deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#080</td>
+                            <td>#080</td>
+                            <td>Slowbro</td>
+                            <td><input type="checkbox" class="track-item" value="080" aria-label="Slowbro deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#081</td>
+                            <td>#081</td>
+                            <td>Magnemite</td>
+                            <td><input type="checkbox" class="track-item" value="081" aria-label="Magnemite deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#082</td>
+                            <td>#082</td>
+                            <td>Magneton</td>
+                            <td><input type="checkbox" class="track-item" value="082" aria-label="Magneton deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#083</td>
+                            <td>#083</td>
+                            <td>Farfetch'd</td>
+                            <td><input type="checkbox" class="track-item" value="083" aria-label="Farfetch'd deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#084</td>
+                            <td>#084</td>
+                            <td>Doduo</td>
+                            <td><input type="checkbox" class="track-item" value="084" aria-label="Doduo deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#085</td>
+                            <td>#085</td>
+                            <td>Dodrio</td>
+                            <td><input type="checkbox" class="track-item" value="085" aria-label="Dodrio deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#086</td>
+                            <td>#086</td>
+                            <td>Seel</td>
+                            <td><input type="checkbox" class="track-item" value="086" aria-label="Seel deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#087</td>
+                            <td>#087</td>
+                            <td>Dewgong</td>
+                            <td><input type="checkbox" class="track-item" value="087" aria-label="Dewgong deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#088</td>
+                            <td>#088</td>
+                            <td>Grimer</td>
+                            <td><input type="checkbox" class="track-item" value="088" aria-label="Grimer deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#089</td>
+                            <td>#089</td>
+                            <td>Muk</td>
+                            <td><input type="checkbox" class="track-item" value="089" aria-label="Muk deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#090</td>
+                            <td>#090</td>
+                            <td>Shellder</td>
+                            <td><input type="checkbox" class="track-item" value="090" aria-label="Shellder deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#091</td>
+                            <td>#091</td>
+                            <td>Cloyster</td>
+                            <td><input type="checkbox" class="track-item" value="091" aria-label="Cloyster deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#092</td>
+                            <td>#092</td>
+                            <td>Gastly</td>
+                            <td><input type="checkbox" class="track-item" value="092" aria-label="Gastly deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#093</td>
+                            <td>#093</td>
+                            <td>Haunter</td>
+                            <td><input type="checkbox" class="track-item" value="093" aria-label="Haunter deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#094</td>
+                            <td>#094</td>
+                            <td>Gengar</td>
+                            <td><input type="checkbox" class="track-item" value="094" aria-label="Gengar deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#095</td>
+                            <td>#095</td>
+                            <td>Onix</td>
+                            <td><input type="checkbox" class="track-item" value="095" aria-label="Onix deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#096</td>
+                            <td>#096</td>
+                            <td>Drowzee</td>
+                            <td><input type="checkbox" class="track-item" value="096" aria-label="Drowzee deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#097</td>
+                            <td>#097</td>
+                            <td>Hypno</td>
+                            <td><input type="checkbox" class="track-item" value="097" aria-label="Hypno deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#098</td>
+                            <td>#098</td>
+                            <td>Krabby</td>
+                            <td><input type="checkbox" class="track-item" value="098" aria-label="Krabby deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#099</td>
+                            <td>#099</td>
+                            <td>Kingler</td>
+                            <td><input type="checkbox" class="track-item" value="099" aria-label="Kingler deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#100</td>
+                            <td>#100</td>
+                            <td>Voltorb</td>
+                            <td><input type="checkbox" class="track-item" value="100" aria-label="Voltorb deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#101</td>
+                            <td>#101</td>
+                            <td>Electrode</td>
+                            <td><input type="checkbox" class="track-item" value="101" aria-label="Electrode deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#102</td>
+                            <td>#102</td>
+                            <td>Exeggcute</td>
+                            <td><input type="checkbox" class="track-item" value="102" aria-label="Exeggcute deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#103</td>
+                            <td>#103</td>
+                            <td>Exeggutor</td>
+                            <td><input type="checkbox" class="track-item" value="103" aria-label="Exeggutor deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#104</td>
+                            <td>#104</td>
+                            <td>Cubone</td>
+                            <td><input type="checkbox" class="track-item" value="104" aria-label="Cubone deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#105</td>
+                            <td>#105</td>
+                            <td>Marowak</td>
+                            <td><input type="checkbox" class="track-item" value="105" aria-label="Marowak deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#106</td>
+                            <td>#106</td>
+                            <td>Hitmonlee</td>
+                            <td><input type="checkbox" class="track-item" value="106" aria-label="Hitmonlee deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#107</td>
+                            <td>#107</td>
+                            <td>Hitmonchan</td>
+                            <td><input type="checkbox" class="track-item" value="107" aria-label="Hitmonchan deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#108</td>
+                            <td>#108</td>
+                            <td>Lickitung</td>
+                            <td><input type="checkbox" class="track-item" value="108" aria-label="Lickitung deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#109</td>
+                            <td>#109</td>
+                            <td>Koffing</td>
+                            <td><input type="checkbox" class="track-item" value="109" aria-label="Koffing deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#110</td>
+                            <td>#110</td>
+                            <td>Weezing</td>
+                            <td><input type="checkbox" class="track-item" value="110" aria-label="Weezing deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#111</td>
+                            <td>#111</td>
+                            <td>Rhyhorn</td>
+                            <td><input type="checkbox" class="track-item" value="111" aria-label="Rhyhorn deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#112</td>
+                            <td>#112</td>
+                            <td>Rhydon</td>
+                            <td><input type="checkbox" class="track-item" value="112" aria-label="Rhydon deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#113</td>
+                            <td>#113</td>
+                            <td>Chansey</td>
+                            <td><input type="checkbox" class="track-item" value="113" aria-label="Chansey deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#114</td>
+                            <td>#114</td>
+                            <td>Tangela</td>
+                            <td><input type="checkbox" class="track-item" value="114" aria-label="Tangela deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#115</td>
+                            <td>#115</td>
+                            <td>Kangaskhan</td>
+                            <td><input type="checkbox" class="track-item" value="115" aria-label="Kangaskhan deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#116</td>
+                            <td>#116</td>
+                            <td>Horsea</td>
+                            <td><input type="checkbox" class="track-item" value="116" aria-label="Horsea deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#117</td>
+                            <td>#117</td>
+                            <td>Seadra</td>
+                            <td><input type="checkbox" class="track-item" value="117" aria-label="Seadra deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#118</td>
+                            <td>#118</td>
+                            <td>Goldeen</td>
+                            <td><input type="checkbox" class="track-item" value="118" aria-label="Goldeen deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#119</td>
+                            <td>#119</td>
+                            <td>Seaking</td>
+                            <td><input type="checkbox" class="track-item" value="119" aria-label="Seaking deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#120</td>
+                            <td>#120</td>
+                            <td>Staryu</td>
+                            <td><input type="checkbox" class="track-item" value="120" aria-label="Staryu deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#121</td>
+                            <td>#121</td>
+                            <td>Starmie</td>
+                            <td><input type="checkbox" class="track-item" value="121" aria-label="Starmie deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#122</td>
+                            <td>#122</td>
+                            <td>Mr. Mime</td>
+                            <td><input type="checkbox" class="track-item" value="122" aria-label="Mr. Mime deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#123</td>
+                            <td>#123</td>
+                            <td>Scyther</td>
+                            <td><input type="checkbox" class="track-item" value="123" aria-label="Scyther deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#124</td>
+                            <td>#124</td>
+                            <td>Jynx</td>
+                            <td><input type="checkbox" class="track-item" value="124" aria-label="Jynx deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#125</td>
+                            <td>#125</td>
+                            <td>Electabuzz</td>
+                            <td><input type="checkbox" class="track-item" value="125" aria-label="Electabuzz deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#126</td>
+                            <td>#126</td>
+                            <td>Magmar</td>
+                            <td><input type="checkbox" class="track-item" value="126" aria-label="Magmar deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#127</td>
+                            <td>#127</td>
+                            <td>Pinsir</td>
+                            <td><input type="checkbox" class="track-item" value="127" aria-label="Pinsir deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#128</td>
+                            <td>#128</td>
+                            <td>Tauros</td>
+                            <td><input type="checkbox" class="track-item" value="128" aria-label="Tauros deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#129</td>
+                            <td>#129</td>
+                            <td>Magikarp</td>
+                            <td><input type="checkbox" class="track-item" value="129" aria-label="Magikarp deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#130</td>
+                            <td>#130</td>
+                            <td>Gyarados</td>
+                            <td><input type="checkbox" class="track-item" value="130" aria-label="Gyarados deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#131</td>
+                            <td>#131</td>
+                            <td>Lapras</td>
+                            <td><input type="checkbox" class="track-item" value="131" aria-label="Lapras deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#132</td>
+                            <td>#132</td>
+                            <td>Ditto</td>
+                            <td><input type="checkbox" class="track-item" value="132" aria-label="Ditto deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#133</td>
+                            <td>#133</td>
+                            <td>Eevee</td>
+                            <td><input type="checkbox" class="track-item" value="133" aria-label="Eevee deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#134</td>
+                            <td>#134</td>
+                            <td>Vaporeon</td>
+                            <td><input type="checkbox" class="track-item" value="134" aria-label="Vaporeon deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#135</td>
+                            <td>#135</td>
+                            <td>Jolteon</td>
+                            <td><input type="checkbox" class="track-item" value="135" aria-label="Jolteon deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#136</td>
+                            <td>#136</td>
+                            <td>Flareon</td>
+                            <td><input type="checkbox" class="track-item" value="136" aria-label="Flareon deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#137</td>
+                            <td>#137</td>
+                            <td>Porygon</td>
+                            <td><input type="checkbox" class="track-item" value="137" aria-label="Porygon deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#138</td>
+                            <td>#138</td>
+                            <td>Omanyte</td>
+                            <td><input type="checkbox" class="track-item" value="138" aria-label="Omanyte deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#139</td>
+                            <td>#139</td>
+                            <td>Omastar</td>
+                            <td><input type="checkbox" class="track-item" value="139" aria-label="Omastar deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#140</td>
+                            <td>#140</td>
+                            <td>Kabuto</td>
+                            <td><input type="checkbox" class="track-item" value="140" aria-label="Kabuto deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#141</td>
+                            <td>#141</td>
+                            <td>Kabutops</td>
+                            <td><input type="checkbox" class="track-item" value="141" aria-label="Kabutops deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#142</td>
+                            <td>#142</td>
+                            <td>Aerodactyl</td>
+                            <td><input type="checkbox" class="track-item" value="142" aria-label="Aerodactyl deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#143</td>
+                            <td>#143</td>
+                            <td>Snorlax</td>
+                            <td><input type="checkbox" class="track-item" value="143" aria-label="Snorlax deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#144</td>
+                            <td>#144</td>
+                            <td>Articuno</td>
+                            <td><input type="checkbox" class="track-item" value="144" aria-label="Articuno deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#145</td>
+                            <td>#145</td>
+                            <td>Zapdos</td>
+                            <td><input type="checkbox" class="track-item" value="145" aria-label="Zapdos deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#146</td>
+                            <td>#146</td>
+                            <td>Moltres</td>
+                            <td><input type="checkbox" class="track-item" value="146" aria-label="Moltres deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#147</td>
+                            <td>#147</td>
+                            <td>Dratini</td>
+                            <td><input type="checkbox" class="track-item" value="147" aria-label="Dratini deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#148</td>
+                            <td>#148</td>
+                            <td>Dragonair</td>
+                            <td><input type="checkbox" class="track-item" value="148" aria-label="Dragonair deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#149</td>
+                            <td>#149</td>
+                            <td>Dragonite</td>
+                            <td><input type="checkbox" class="track-item" value="149" aria-label="Dragonite deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#150</td>
+                            <td>#150</td>
+                            <td>Mewtwo</td>
+                            <td><input type="checkbox" class="track-item" value="150" aria-label="Mewtwo deposited in HOME"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            </div>
+
+            <div id="frlg" class="dex-panel" hidden>
+                <section class="firered-leafgreen">
+                <h2><a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen_Versions" target="_blank" rel="noopener noreferrer">Pok&eacute;mon FireRed / LeafGreen</a></h2>
+                <p>Complete this Pok&eacute;dex to claim a Celebi in HOME!</p>
+                <p>Remember that the Pok&eacute;mon on this list <strong>MUST</strong> have the GBA origin mark for it to count! It looks like this on the Summary screen:</p>
+                <img src="icons/gba.png" alt="FireRed/LeafGreen origin mark">
+                <h3>Overall Progress: <span id="progress-text">0 / 150</span></h3>
+                <progress id="fr-lg-progress" value="0" max="150">0%</progress>
+                </section>
+
+                <section class="frlg-pokedex">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Regional Dex #</th>
+                            <th scope="col">National Dex #</th>
+                            <th scope="col">Pok&eacute;mon</th>
+                            <th scope="col">Deposited in HOME?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>#001</td>
+                            <td>Bulbasaur</td>
+                            <td><input type="checkbox" class="track-item" value="001" aria-label="Bulbasaur deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td>#002</td>
+                            <td>Ivysaur</td>
+                            <td><input type="checkbox" class="track-item" value="002" aria-label="Ivysaur deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#003</td>
+                            <td>#003</td>
+                            <td>Venusaur</td>
+                            <td><input type="checkbox" class="track-item" value="003" aria-label="Venusaur deposited in HOME"></td>
+                        </tr>                        
+                        <tr>
+                            <td>#004</td>
+                            <td>#004</td>
+                            <td>Charmander</td>
+                            <td><input type="checkbox" class="track-item" value="004" aria-label="Charmander deposited in HOME"></td>
+                        </tr>                        
+                        <tr>
+                            <td>#005</td>
+                            <td>#005</td>
+                            <td>Charmeleon</td>
+                            <td><input type="checkbox" class="track-item" value="005" aria-label="Charmeleon deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#006</td>
+                            <td>#006</td>
+                            <td>Charizard</td>
+                            <td><input type="checkbox" class="track-item" value="006" aria-label="Charizard deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#007</td>
+                            <td>#007</td>
+                            <td>Squirtle</td>
+                            <td><input type="checkbox" class="track-item" value="007" aria-label="Squirtle deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#008</td>
+                            <td>#008</td>
+                            <td>Wartortle</td>
+                            <td><input type="checkbox" class="track-item" value="008" aria-label="Wartortle deposited in HOME"></td>
+                        </tr>
+                        <tr>
+                            <td>#009</td>
+                            <td>#009</td>
+                            <td>Blastoise</td>
+                            <td><input type="checkbox" class="track-item" value="009" aria-label="Blastoise deposited in HOME"></td>
+                        </tr>
+                    </tbody>
+                </table>                    
+                </section>
+            </div>
+        </main>
+        <div id="site-footer"></div>
+    </body>
+</html>
